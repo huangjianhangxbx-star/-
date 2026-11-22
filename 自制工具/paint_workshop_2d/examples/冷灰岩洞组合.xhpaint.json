@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "sample-cool-cave-edge",
+  "name": "冷灰岩洞组合",
+  "width": 384,
+  "height": 256,
+  "root": { "x": 192, "y": 129 },
+  "sources": [
+    { "id": "ledge", "name": "冷灰石沿", "path": "素材/冷灰石沿.png", "width": 160, "height": 68, "root": { "x": 80, "y": 13 }, "category": "石沿" },
+    { "id": "moss", "name": "台沿苔丛", "path": "素材/台沿苔丛.png", "width": 94, "height": 70, "root": { "x": 49, "y": 35 }, "category": "装饰" }
+  ],
+  "layers": [
+    { "id": "stone", "name": "冷灰石沿", "kind": "image", "visible": true, "locked": false, "opacity": 1 },
+    { "id": "caps", "name": "边缘苔藓", "kind": "image", "visible": true, "locked": false, "opacity": 1 },
+    {
+      "id": "paint", "name": "接缝补画", "kind": "paint", "visible": true, "locked": false, "opacity": 1,
+      "strokes": [
+        { "color": "#7f9aa7", "size": 1.5, "opacity": 0.58, "points": [{ "x": 149, "y": 119 }, { "x": 159, "y": 118 }, { "x": 169, "y": 121 }, { "x": 178, "y": 120 }] },
+        { "color": "#729b92", "size": 2, "opacity": 0.75, "points": [{ "x": 276, "y": 115 }, { "x": 283, "y": 116 }, { "x": 290, "y": 119 }] }
+      ]
+    }
+  ],
+  "instances": [
+    { "id": "ledge-left", "sourceId": "ledge", "layerId": "stone", "x": 121, "y": 128, "scaleX": 1, "scaleY": 1, "rotation": -3 },
+    { "id": "ledge-right", "sourceId": "ledge", "layerId": "stone", "x": 243, "y": 129, "scaleX": -1, "scaleY": 0.92, "rotation": 2 },
+    { "id": "moss-left", "sourceId": "moss", "layerId": "caps", "x": 88, "y": 120, "scaleX": 0.76, "scaleY": 0.72, "rotation": -6 },
+    { "id": "moss-right", "sourceId": "moss", "layerId": "caps", "x": 261, "y": 119, "scaleX": -0.61, "scaleY": 0.62, "rotation": 5 }
+  ],
+  "libraryRoots": ["素材"],
+  "trial": [
+    { "id": "trial-one", "sourceId": "composition", "x": 116, "y": 130, "scale": 0.47 },
+    { "id": "trial-two", "sourceId": "composition", "x": 247, "y": 130, "scale": 0.47 }
+  ],
+  "output": { "crop": false }
+}

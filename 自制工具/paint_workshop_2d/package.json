@@ -1,0 +1,19 @@
+{
+  "name": "ossastra-paint-workshop-2d",
+  "productName": "星骸 2D 绘图工坊",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "electron .",
+    "package": "node scripts/package.mjs"
+  },
+  "engines": { "node": ">=22.14" },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "esbuild": "0.28.2"
+  }
+}

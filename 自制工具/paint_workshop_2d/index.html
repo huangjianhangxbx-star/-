@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'">
+    <title>星骸 · 2D 资产工坊</title>
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <header class="titlebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◆</span><strong>2D 资产工坊</strong></div>
+      <nav class="tabs" aria-label="工作区">
+        <button data-page="library">项目与素材</button>
+        <button data-page="paint" aria-selected="true">资产绘制</button>
+        <button data-page="trial">试摆与游戏预览</button>
+      </nav>
+      <div class="project-actions">
+        <button id="open-document" title="Ctrl+O">打开</button>
+        <button id="save-document" title="Ctrl+S">保存工程</button>
+        <button id="export-document" class="accent">导出 PNG</button>
+      </div>
+    </header>
+    <main id="workbench" class="workbench" data-page="paint">
+      <aside id="library-panel" class="rail panel" aria-label="素材库">
+        <div class="panel-head"><h2>素材库</h2><button id="add-folder" title="关联本地素材文件夹">＋ 关联目录</button></div>
+        <div id="folder-list" class="folder-list"></div>
+        <div class="library-filter"><input id="asset-search" type="search" autocomplete="off" aria-label="搜索素材" placeholder="搜索文件名或目录"><select id="asset-category" aria-label="筛选分类"><option value="">全部目录</option></select></div>
+        <div id="assets" class="assets" aria-label="PNG 缩略图"></div>
+        <button id="more-assets" hidden>显示更多素材</button>
+        <button id="unlink-folder" hidden>解除选中目录</button>
+        <div id="asset-detail" class="library-detail" hidden></div>
+      </aside>
+      <div class="splitter left-splitter" data-resize="left" role="separator" aria-label="调整素材栏宽度" tabindex="0"></div>
+      <section id="project-view" class="project-view" hidden>
+        <div class="panel-head"><h1>项目</h1><div class="button-row"><button id="open-example">打开示例</button><button id="new-document" class="accent">新建工程</button></div></div>
+        <section class="block"><h2>当前工程</h2><div id="project-summary"></div></section>
+        <section class="block"><h2>最近打开</h2><div id="recent-documents" class="rows"></div></section>
+        <section class="block"><h2>已使用母素材</h2><div id="document-sources" class="rows"></div></section>
+      </section>
+      <section id="paint-view" class="paint-view" aria-label="制作画布">
+        <div class="canvas-head"><strong id="document-title"></strong><span id="canvas-spec" class="muted"></span>
+          <div class="canvas-actions"><button id="undo" title="Ctrl+Z">↶ <span>撤销</span></button><button id="redo" title="Ctrl+Shift+Z">↷ <span>重做</span></button></div>
+        </div>
+        <div class="canvas-body">
+          <div id="tools" class="tool-strip" role="toolbar" aria-label="画布工具"></div>
+          <div id="canvas-area" class="canvas-area"><canvas id="art-canvas" aria-label="资产绘制画布" tabindex="0"></canvas>
+            <div class="canvas-hud"><button id="fit-view" title="适应视口">适应</button><button id="zoom-out" aria-label="缩小视图">−</button><output id="zoom-value">100%</output><button id="zoom-in" aria-label="放大视图">＋</button></div>
+          </div>
+        </div>
+        <div class="canvas-foot"><span id="mode-hint"></span><span id="pointer-status"></span></div>
+      </section>
+      <section id="trial-view" class="trial-view" hidden aria-label="本地试摆与 Unity 实况">
+        <section class="preview-tile local-preview"><div class="panel-head"><h2>本地试摆</h2><div class="button-row"><label class="check"><input id="trial-reference" type="checkbox" checked> 角色比例</label><button id="add-trial-composition">放置成品</button><button id="clear-trial">清空</button></div></div><canvas id="trial-canvas" tabindex="0" aria-label="本地试摆画布"></canvas></section>
+        <section class="preview-tile game-preview"><div class="panel-head"><h2>Unity 游戏画面</h2><div class="button-row"><button id="pause-frames" disabled>暂停显示</button><button id="single-frame" disabled>请求一帧</button></div></div><div class="game-surface"><img id="game-image" alt="Unity Game 视图实拍" hidden><div id="game-empty" class="empty">连接 Unity 后查看 Play 中的游戏画面</div></div><div class="canvas-foot" id="game-frame-status">无实况画面</div></section>
+      </section>
+      <div class="splitter right-splitter" data-resize="right" role="separator" aria-label="调整属性栏宽度" tabindex="0"></div>
+      <aside id="inspector-panel" class="panel inspector" aria-label="属性与图层">
+        <div id="paint-inspector"><div class="panel-head"><h2>图层</h2><div class="button-row"><button id="add-image-layer" title="添加图片图层">＋ 图层</button><button id="add-group" title="添加图层组">＋ 组</button></div></div>
+          <div id="layer-list" class="layer-list"></div>
+          <div class="layer-footer button-row"><button id="layer-up" title="上移选中图层">上移</button><button id="layer-down" title="下移选中图层">下移</button><button id="remove-layer">删除</button></div>
+          <div id="property-sheet"></div>
+        </div>
+        <div id="trial-inspector" hidden>
+          <div class="panel-head"><h2>Unity 联动</h2><button id="connect-unity">连接项目</button></div>
+          <div class="block unity-panel"><span id="unity-state" class="state" data-state="idle">未连接</span><div id="unity-scene" class="muted mono"></div>
+            <label for="unity-target">目标 PNG</label><select id="unity-target" disabled><option value="">先连接运行中的场景</option></select><div id="unity-target-detail" class="muted mono wrap"></div>
+            <div class="button-row"><button id="refresh-unity-targets" disabled>刷新素材</button><button id="disconnect-unity" disabled>断开</button></div>
+            <div class="form-pair"><label>预览宽度 <select id="frame-width"><option value="800">800 px</option><option value="1280" selected>1280 px</option><option value="1440">1440 px</option></select></label><label>更新上限 <select id="frame-rate"><option value="4">4 帧／秒</option><option value="8" selected>8 帧／秒</option><option value="12">12 帧／秒</option></select></label></div>
+          </div>
+          <div class="block unity-panel"><h3>临时预览</h3><label class="check"><input type="checkbox" id="auto-preview" disabled> 编辑完成后更新</label><div class="button-row"><button id="apply-preview" disabled>预览当前成品</button><button id="cancel-preview" disabled>取消预览</button></div></div>
+          <div class="block unity-panel"><h3>正式应用</h3><div id="commit-target" class="muted wrap"></div><button id="commit-png" class="accent" disabled>应用到关联 PNG</button></div>
+          <div class="block unity-panel"><h3>比例参照</h3><label for="trial-ppu">试摆像素／单位</label><input id="trial-ppu" type="number" min="1" max="2048" value="100"><label for="trial-height">角色身高／单位</label><input id="trial-height" type="number" min="0.1" step="0.1" value="1.6"><p id="trial-units" class="muted"></p></div>
+        </div>
+      </aside>
+    </main>
+    <footer class="statusbar"><span id="status" role="status">就绪</span><span id="file-state"></span></footer>
+    <dialog id="new-dialog"><form method="dialog"><h2>新建工程</h2><label>名称<input id="new-name" value="未命名资产" required maxlength="100"></label><div class="form-pair"><label>宽度 px<input id="new-width" type="number" value="512" min="1" max="8192" required></label><label>高度 px<input id="new-height" type="number" value="512" min="1" max="8192" required></label></div><div class="button-row end"><button value="cancel" formnovalidate>取消</button><button value="create" class="accent">新建</button></div></form></dialog>
+    <dialog id="export-dialog"><form method="dialog"><h2>导出透明 PNG</h2><label class="check"><input id="export-crop" type="checkbox"> 裁去透明边</label><output id="export-spec"></output><div class="button-row end"><button value="cancel">取消</button><button value="export" class="accent">选择保存位置</button></div></form></dialog>
+    <script defer src="./dist/app.js"></script>
+  </body>
+</html>

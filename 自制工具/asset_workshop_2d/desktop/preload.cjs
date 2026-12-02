@@ -44,3 +44,37 @@ contextBridge.exposeInMainWorld('assetWorkshop', {
   previewTask: payload => invoke('2dw:preview-task', payload),
   exportTask: payload => invoke('2dw:export-task', payload),
 });
+
+// Recovery transfer uses immutable image identities; send changed PNGs only.
+let vfxImageCache = new Map();
+let vfxDraftQueue = Promise.resolve();
+function vfxCheckpoint(project, revision) {
+  const operation = vfxDraftQueue.then(async () => {
+    const entries = Object.entries(project.images);
+    const changed = Object.fromEntries(entries.filter(([id, bytes]) => vfxImageCache.get(id) !== bytes));
+    await invoke('vfx:checkpoint', {...project, images: changed}, entries.map(([id]) => id), revision);
+    vfxImageCache = new Map(entries);
+  });
+  vfxDraftQueue = operation.catch(() => {});
+  return operation;
+}
+let vfxRequestClose;
+contextBridge.exposeInMainWorld('vfxFiles', {
+  restore: () => invoke('vfx:restore'),
+  status: () => invoke('vfx:status'),
+  open: () => invoke('vfx:open'),
+  reset: () => invoke('vfx:reset'),
+  changed: revision => invoke('vfx:changed', revision),
+  checkpoint: vfxCheckpoint,
+  save: (project, as, revision) => invoke('vfx:save', project, as, revision),
+  importPng: () => invoke('vfx:importPng'),
+  export: (project, options) => invoke('vfx:exportGame', project, options),
+  decide: () => invoke('vfx:decide'),
+  onClose: callback => {
+    if (vfxRequestClose) ipcRenderer.removeListener('vfx:request-close', vfxRequestClose);
+    vfxRequestClose = () => Promise.resolve().then(callback).finally(() => invoke('vfx:close-finished'));
+    ipcRenderer.on('vfx:request-close', vfxRequestClose);
+    void invoke('vfx:listen-close');
+  },
+  close: () => invoke('vfx:close'),
+});

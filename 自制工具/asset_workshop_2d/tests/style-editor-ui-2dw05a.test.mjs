@@ -56,7 +56,7 @@ test('Ctrl+V imports a local PNG path only while the reference area has focus', 
     globalThis.__styleUiClipboardRead = clipboard.read;
     clipboard.read = async () => [{ types: ['text/plain'], getType: async () => new Blob([filePath], { type: 'text/plain' }) }];
   }, path.join(base, 'tests', 'fixtures', 'content-01.png'));
-  await page.locator('h1').evaluate(element => { element.tabIndex = 0; element.focus(); });
+  await page.locator('h1:visible').evaluate(element => { element.tabIndex = 0; element.focus(); });
   await page.keyboard.press('Control+V');
   assert.equal(await page.locator('#reference-count').innerText(), '0 / 8');
   await page.locator('#reference-panel').focus();

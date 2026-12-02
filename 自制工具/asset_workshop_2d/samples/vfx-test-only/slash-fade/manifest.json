@@ -1,0 +1,195 @@
+{
+  "schema": "vfx-sequence/1",
+  "projectId": "test-slash-fade",
+  "name": "TEST ONLY · 横劈 · 整体淡出",
+  "width": 144,
+  "height": 96,
+  "ppu": 100,
+  "defaultFps": 12,
+  "loop": true,
+  "coordinates": "pixel-edge/top-left/x-right/y-down",
+  "durationUnit": "ms",
+  "alpha": "straight",
+  "colorSpace": "sRGB",
+  "pivot": {
+    "x": 15,
+    "y": 61
+  },
+  "unityPivot": {
+    "x": 0.10416666666666667,
+    "y": 0.36458333333333337
+  },
+  "frameCount": 9,
+  "atlas": {
+    "file": "slash-fade_atlas.png",
+    "width": 584,
+    "height": 294,
+    "columns": 4,
+    "rows": 3,
+    "padding": 1
+  },
+  "frames": [
+    {
+      "id": "f0",
+      "index": 0,
+      "file": "slash-fade_0001.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 1,
+        "y": 197,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f1",
+      "index": 1,
+      "file": "slash-fade_0002.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 147,
+        "y": 1,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 147,
+        "y": 197,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f2",
+      "index": 2,
+      "file": "slash-fade_0003.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 293,
+        "y": 1,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 293,
+        "y": 197,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f3",
+      "index": 3,
+      "file": "slash-fade_0004.png",
+      "durationMs": 125,
+      "rect": {
+        "x": 439,
+        "y": 1,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 439,
+        "y": 197,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f4",
+      "index": 4,
+      "file": "slash-fade_0005.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 1,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 1,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f5",
+      "index": 5,
+      "file": "slash-fade_0006.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 147,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 147,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f6",
+      "index": 6,
+      "file": "slash-fade_0007.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 293,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 293,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f7",
+      "index": 7,
+      "file": "slash-fade_0008.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 439,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 439,
+        "y": 99,
+        "width": 144,
+        "height": 96
+      }
+    },
+    {
+      "id": "f8",
+      "index": 8,
+      "file": "slash-fade_0009.png",
+      "durationMs": 83.33333333333333,
+      "rect": {
+        "x": 1,
+        "y": 197,
+        "width": 144,
+        "height": 96
+      },
+      "unityRect": {
+        "x": 1,
+        "y": 1,
+        "width": 144,
+        "height": 96
+      }
+    }
+  ]
+}

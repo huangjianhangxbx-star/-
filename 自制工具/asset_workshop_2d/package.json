@@ -1,7 +1,7 @@
 {
   "name": "xinghai-asset-task-workshop-2d",
   "productName": "星骸 2D 素材任务工坊",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
@@ -29,6 +29,7 @@
     "smoke:tile02b": "node scripts/desktop-tile02b-smoke.mjs",
     "start": "electron .",
     "proof:dualgrid": "node scripts/dualgrid-proof.mjs",
+    "smoke:vfx-frame": "node scripts/desktop-vfx-smoke.mjs",
     "smoke:dualgrid": "node scripts/desktop-dualgrid-smoke.mjs"
   },
   "dependencies": {

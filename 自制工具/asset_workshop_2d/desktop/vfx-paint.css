@@ -1,0 +1,13 @@
+.vfx-paint {display:flex;flex-direction:column;min-width:0;min-height:0;gap:5px}
+.vfx-paint button,.vfx-paint select,.vfx-paint input {min-height:27px;padding:2px 6px;font-size:12px}
+.vfx-paint button[aria-pressed=true] {background:#574738;border-color:var(--accent-main);color:#ffdbab}
+.vfx-paint .vfx-tools,.vfx-paint .vfx-properties,.vfx-paint .vfx-placement,.vfx-paint .vfx-viewbar {display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.vfx-paint label {display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted)}
+.vfx-paint input[type=number]{width:58px}.vfx-paint input[type=color]{width:36px;padding:0}
+.vfx-paint select {width:auto}.vfx-paint label input[type=checkbox]{width:15px;height:15px;margin:0}
+.vfx-paint .vfx-viewport {background:#161a20;position:relative;overflow:hidden;flex:1 1 320px;min-height:240px;touch-action:none;isolation:isolate}
+.vfx-paint .vfx-stage {position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 1px #555c64;background-color:#353b42;background-image:repeating-conic-gradient(#444b53 0 25%,transparent 0 50%);background-size:20px 20px}
+.vfx-stage canvas {position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;border:0;padding:0;max-width:none;max-height:none}
+.vfx-stage .vfx-guide {pointer-events:none}.vfx-paint [data-zoom-label]{font-variant-numeric:tabular-nums;min-width:45px}
+.vfx-paint .vfx-tools {border-bottom:1px solid var(--border-soft);padding-bottom:4px}
+.vfx-paint .vfx-tool-caption {color:var(--text-muted);font-size:12px}

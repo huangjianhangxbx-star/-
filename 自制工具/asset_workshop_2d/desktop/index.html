@@ -9,16 +9,16 @@
   <link rel="stylesheet" href="tile.css">
   <link rel="stylesheet" href="workflow.css">
   <link rel="stylesheet" href="dualgrid.css">
-</head>
+<link rel="stylesheet" href="vfx.css"><link rel="stylesheet" href="vfx-assist.css"><link rel="stylesheet" href="vfx-paint.css"></head>
 <body>
   <header class="topbar">
     <div class="wordmark"><span class="brand">星骸 <b>2D</b></span><span class="wordmark-divider" aria-hidden="true"></span><span>素材任务工坊</span></div>
     <span class="offline-badge">离线任务编排</span>
   </header>
   <main class="workspace">
-    <nav class="tile-navigation" aria-label="生产流程"><button id="ordinary-flow" type="button" aria-pressed="true">普通素材任务</button><button id="tile-flow" type="button" aria-pressed="false">经典联通母版</button><button id="workflow-flow" type="button" aria-pressed="false">样品到正式联通</button><button id="dualgrid-flow" aria-pressed="false">双网格地形 · 16态</button></nav>
+    <nav class="tile-navigation" aria-label="生产流程"><button id="ordinary-flow" type="button" aria-pressed="true">普通素材任务</button><button id="tile-flow" type="button" aria-pressed="false">经典联通母版</button><button id="workflow-flow" type="button" aria-pressed="false">样品到正式联通</button><button id="dualgrid-flow" aria-pressed="false">双网格地形 · 16态</button><button id="vfx-flow" type="button" aria-pressed="false">特效序列帧</button></nav>
 <section id="workflow-workspace" hidden aria-labelledby="workflow-title">
-  <header class="wf-heading"><div><p class="eyebrow">2D WORKSHOP 0.6.0 · SAMPLE → APPROVAL → CONNECTED MATERIAL</p><h1 id="workflow-title">从认可的小样，制作联通素材</h1><p>先看少量样品，再收口与手修；明确批准后才进入正式制作。每个版本保留原图。</p></div><div class="wf-project-actions"><button id="wf-new" type="button">新建任务</button><button id="wf-open" type="button">打开本机工程</button><button id="wf-save" type="button">另存工程包</button></div></header>
+  <header class="wf-heading"><div><p class="eyebrow">2D WORKSHOP 0.7.0 · SAMPLE → APPROVAL → CONNECTED MATERIAL</p><h1 id="workflow-title">从认可的小样，制作联通素材</h1><p>先看少量样品，再收口与手修；明确批准后才进入正式制作。每个版本保留原图。</p></div><div class="wf-project-actions"><button id="wf-new" type="button">新建任务</button><button id="wf-open" type="button">打开本机工程</button><button id="wf-save" type="button">另存工程包</button></div></header>
   <section id="wf-single-start" class="panel wf-single-start" tabindex="0"><div><p class="eyebrow">ONE PNG → CONNECTED ASSETS</p><h2>我已有一张手修定稿图</h2><p id="wf-single-state">直接从这一张开始，AI扩展联通，你不需要绘制整张母版。</p></div><div class="wf-fields"><label>要制作什么？<select id="wf-single-target"><option value="XH-STONE-FLOOR-8COND-01">平面石砖联通 · 正俯视</option><option value="XH-GRASS-8COND-01">草地联通边界 · 平面</option><option value="XH-STONE-EDGE-8COND-01">石质高差边界 · 固定前暗面</option></select></label><label>目标格 / px<input id="wf-single-cell" type="number" min="16" max="256" step="2" value="128"></label><label>目标 PPU<input id="wf-single-ppu" type="number" min="1" max="10000" value="100"></label></div><div class="wf-action-row"><button id="wf-single-file" type="button" class="primary">选择一张定稿 PNG</button><button id="wf-single-paste" type="button">粘贴一张图 / Ctrl+V</button><button id="wf-single-reference" type="button">从唯一内容参考开始</button><button id="wf-start-four" type="button">从头试制四形态样品</button></div><p class="wf-caution">保留原图尺寸、Alpha和SHA；目标格大小不要求原图同尺寸。单图批准只锁定画法，不证明所有边角已经联通。</p></section>
   <div class="wf-task-bar"><strong id="wf-task-title">正在恢复本机任务…</strong><span id="wf-stage">尚未锁定格式</span></div>
   <div id="wf-legacy-contract" class="wf-legacy" hidden><div><strong>历史工程 · 尚未认证新视角契约</strong><p>原图与旧批准可继续查看。升级会创建新的规格修订，使旧批准与产出失效，保留原始字节；之后重新人工核对并批准。</p></div><button id="wf-upgrade-contract" type="button">明确升级到新视角契约</button></div>
@@ -214,11 +214,47 @@
  </aside></div>
 </section>
 
-  </main>
-  <footer><span id="identity">独立离线工程</span><span>不生成目标图片 · 不联网</span></footer>
+  <section id="vfx-workspace" hidden aria-label="特效序列帧">
+  <header class="vf-header"><div><h1>特效序列帧</h1><span id="vf-doc"></span></div>
+    <div class="vf-tools"><button id="vf-new">新建</button><button id="vf-open">打开工程</button><button id="vf-save">保存</button><button id="vf-saveas">另存</button><button id="vf-undo">撤销</button><button id="vf-redo">重做</button><button id="vf-export" class="primary">导出素材</button></div></header>
+  <p id="vf-status" role="status" aria-live="polite"></p>
+  <div class="vf-bench"><div id="vf-paint"></div>
+  <aside class="vf-side">
+   <details open><summary>绘画图层</summary><div id="vf-layers"></div>
+   <div class="vf-tools"><button id="vf-add-layer">＋ 层</button><button id="vf-copy-layer">复制层</button><button id="vf-del-layer">删除层</button><button id="vf-layer-up" aria-label="图层上移">↑</button><button id="vf-layer-down" aria-label="图层下移">↓</button></div>
+   <label>层名称<input id="vf-layer-name" maxlength="80"></label>
+   <div class="vf-pair"><label><input id="vf-visible" type="checkbox">显示</label><label><input id="vf-locked" type="checkbox">锁定</label></div>
+   <label>不透明度<input id="vf-alpha" type="range" min="0" max="1" step=".01"></label></details>
+   <details><summary>洋葱皮与背景</summary><label>预览底色<select id="vf-bg"><option value="">透明棋盘</option><option value="#16191e">深色</option><option value="#e9e8e4">浅色</option></select></label><label><input id="vf-onion" type="checkbox">显示洋葱皮</label><label><input id="vf-onion-layer" type="checkbox">仅看当前层</label>
+   <div class="vf-pair"><label>前帧数<input id="vf-prev-count" type="number" value="1" min="0" max="3"></label><label>后帧数<input id="vf-next-count" type="number" value="1" min="0" max="3"></label></div>
+   <div class="vf-pair"><label>前帧色<input id="vf-prev-color" type="color" value="#f5996b"></label><label>后帧色<input id="vf-next-color" type="color" value="#58b6dc"></label></div>
+   <label>洋葱皮浓度<input id="vf-onion-alpha" type="range" min="0" max="1" step=".01" value=".32"></label>
+   </details>
+   <details><summary>参考图与挂点</summary><div class="vf-tools"><button id="vf-ref">导入参考 PNG</button><button id="vf-clear-ref">移除</button></div>
+   <div class="vf-pair"><label>参考 X<input id="vf-ref-x" type="number"></label><label>参考 Y<input id="vf-ref-y" type="number"></label></div>
+   <label>参考倍率<input id="vf-ref-scale" type="number" step=".05" min=".01" max="32"></label><label>参考透明度<input id="vf-ref-alpha" type="range" min="0" max="1" step=".01"></label>
+   <div class="vf-pair"><label>挂点 X<input id="vf-pivot-x" type="number" step=".5"></label><label>挂点 Y<input id="vf-pivot-y" type="number" step=".5"></label></div>
+   <details><summary>整体移动序列</summary><div class="vf-pair"><label>水平 px<input type="number" id="vf-dx" value="0"></label><label>垂直 px<input type="number" id="vf-dy" value="0"></label></div><p>移动全部绘画层，画布外的像素会裁掉。可撤销。</p><button id="vf-shift">应用到全部帧</button></details><label>每单位像素 PPU<input id="vf-ppu" type="number" min="1" max="10000"></label><label>预览时每世界单位显示多少 px<input id="vf-game-scale" type="number" value="100" min="1" max="10000"></label><button id="vf-game-preview">按游戏比例查看</button></details>
+   <details id="vf-assist-details"><summary>生成展开、消退与中间帧</summary><div id="vf-assist"></div></details>
+  </aside></div>
+  <section class="vf-time" aria-label="帧时间轴"><div class="vf-time-head"><h2>时间轴</h2><span id="vf-position"></span>
+   <div class="vf-tools"><button id="vf-first">回到首帧</button><button id="vf-prev" aria-label="上一帧">◀</button><button id="vf-play">播放</button><button id="vf-next" aria-label="下一帧">▶</button><label><input id="vf-loop" type="checkbox">循环</label></div>
+   <label>FPS<input id="vf-fps" type="number" min="1" max="60"></label><label>本帧 ms<input id="vf-duration" type="number" min="1" max="60000" placeholder="跟随 FPS"></label></div>
+   <div id="vf-frames" aria-label="帧列表"></div><input id="vf-scrub" type="range" min="0" value="0" aria-label="时间游标（毫秒）">
+   <div class="vf-tools"><button id="vf-add-frame">＋ 空白帧</button><button id="vf-copy-frame">复制所选帧</button><button id="vf-copy-cel">仅复制当前层</button><button id="vf-del-frame">删除所选帧</button><button id="vf-earlier">前移</button><button id="vf-later">后移</button><span>Shift 点击连续多选 · 拖动调整顺序</span></div>
+  </section>
+  <dialog id="vf-new-dialog"><form method="dialog"><h2>新建特效工程</h2><label>名称<input id="vf-name" value="横劈" maxlength="80" required></label><label>画布尺寸<select id="vf-preset"><option>256</option><option>384</option><option selected>512</option><option>1024</option><option value="custom">自定义</option></select></label>
+  <div class="vf-pair"><label>宽 px<input id="vf-w" type="number" min="1" max="2048" value="512" required></label><label>高 px<input id="vf-h" type="number" min="1" max="2048" value="512" required></label></div>
+  <div class="vf-tools"><button value="cancel" formnovalidate>取消</button><button value="ok" class="primary">创建</button></div></form></dialog>
+  <dialog id="vf-export-dialog"><form method="dialog"><h2>导出透明序列与图集</h2><label>序列文件前缀<input id="vf-prefix" value="slash" pattern="[a-zA-Z0-9_-]{1,48}" required></label>
+  <div class="vf-pair"><label>图集列数<input id="vf-cols" value="4" min="1" max="128" type="number" required></label><label>每边留白 px<input id="vf-padding" type="number" min="0" max="32" value="2" required></label></div>
+  <canvas id="vf-atlas-preview" width="320" height="160" aria-label="图集排布预览"></canvas><p id="vf-atlas-size"></p><div class="vf-tools"><button value="cancel" formnovalidate>取消</button><button value="ok" class="primary">选择输出目录</button></div></form></dialog>
+</section>
+</main>
+  <footer><span id="identity">独立离线工程</span><span>本地创作 · 离线运行</span></footer>
   <script src="../dist/app.js"></script>
   <script src="../dist/tile-panel.js"></script>
   <script src="../dist/workflow-panel.js"></script>
   <script src="../dist/dualgrid-panel.js"></script>
-</body>
+<script src="../dist/vfx-panel.js"></script></body>
 </html>

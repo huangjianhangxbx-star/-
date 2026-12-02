@@ -139,6 +139,7 @@ app.whenReady().then(async () => {
   });
   guarded('2dw:dualgrid-state', () => dualGrid.state());
   guarded('2dw:dualgrid-action', (name, payload) => dualGrid.action(name, payload));
+  await require('./vfx-ipc.cjs').registerVfxFiles({win, guarded, dialog, profile: paths.userData});
   await win.loadFile(path.join(__dirname, 'index.html'));
 });
 app.on('window-all-closed', () => app.quit());

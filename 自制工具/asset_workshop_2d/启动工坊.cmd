@@ -5,6 +5,13 @@ if not exist "node_modules\.pnpm\electron@44.5.1\node_modules\electron\dist\elec
   pause
   exit /b 1
 )
+if not exist "dist\vfx-panel.js" (
+  node scripts\build.mjs
+  if errorlevel 1 (
+    pause
+    exit /b 1
+  )
+)
 if not exist "dist\task.cjs" (
   echo Build missing. Run pnpm run build first.
   pause

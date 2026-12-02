@@ -1,0 +1,22 @@
+.vfx-assist, #vfx-workspace dialog.vfx-assist { color:var(--text-main); background:var(--panel-primary); border:1px solid var(--border); border-radius:7px; padding:0; width:min(930px,94vw); max-height:92vh; overflow:auto }
+.vfx-assist::backdrop { background:rgb(12 14 18 / 75%) }
+.vfx-assist > header,.vfx-assist > footer { display:flex; align-items:center; gap:12px; padding:12px 18px; background:var(--panel-secondary) }
+.vfx-assist > header h2 {font-size:18px}
+.vfx-assist > header [data-source] {color:var(--text-muted); flex:1}
+.vfx-assist > footer { justify-content:flex-end }
+.vfx-assist .va-body {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,1fr);gap:20px;padding:16px 18px}
+.vfx-assist .va-stage {display:grid;place-items:center;background:#191b20;min-height:160px}
+.vfx-assist .va-stage canvas {display:block;max-width:100%;height:auto;aspect-ratio:var(--va-aspect,1);width:min(100%,calc(47vh * var(--va-aspect,1)));touch-action:none;background:repeating-conic-gradient(#333840 0 25%,#2d3239 0 50%) 50% / 20px 20px;cursor:crosshair}
+.vfx-assist .va-settings label:not(.va-check),.vfx-assist .va-position {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vfx-assist .va-settings :is(input,select){width:auto;max-width:58%;padding:4px 6px}
+.vfx-assist .va-settings label {margin:3px 0 8px}
+.vfx-assist input[type=checkbox]{vertical-align:middle}
+.vfx-assist table{width:100%;border-collapse:collapse;margin:8px 0}
+.vfx-assist th,.vfx-assist td{text-align:left;padding:3px;font-size:12px}
+.vfx-assist .va-settings td input{max-width:100%;width:100%;min-width:0}
+.vfx-assist .va-settings th:first-child{width:42%}
+.vfx-assist .va-position {margin:12px 0;white-space:nowrap}
+.vfx-assist .va-position input{flex:1;min-width:40px}
+.vfx-assist .va-art p{color:var(--text-muted);font-size:13px;margin:6px 0}
+.vfx-assist [data-error]{color:var(--error-text)}
+@media(max-width:760px){.vfx-assist .va-body{grid-template-columns:1fr}.vfx-assist .va-stage canvas{width:min(100%,calc(32vh * var(--va-aspect,1)))}}

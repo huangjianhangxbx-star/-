@@ -1,3 +1,4 @@
+import {readSequence} from './vfx-sequence-import.ts';
 import {Session,canvas,decode} from './vfx-session.ts';
 import {duplicateRange,frameAt,frameLength,makeFrame,makeLayer,newProject,uid} from './vfx-model.ts';
 import type {Project} from './vfx-model.ts';
@@ -77,6 +78,52 @@ async function locked(task:()=>Promise<void>){
  if(busy)return;busy=true;pause();root.inert=true;
  try{await task();}catch(e){fail(e);}finally{busy=false;root.inert=false;if(active){paint.refresh();assist.refresh();}}
 }
+async function importSequence(files:File[]){
+ if(!active||!files.length)return;
+ let imported=false;
+ await locked(async()=>{
+  paint.cancel();
+  assist.cancel();
+  say('正在读取 '+files.length+' 张逐帧 PNG…');
+  const {images,layout}=await readSequence(files,s.p);
+  applyAsyncEdit(p=>{
+   if(p.width!==layout.width||p.height!==layout.height){
+    p.pivot={x:p.pivot.x*layout.width/p.width,y:p.pivot.y*layout.height/p.height};
+    p.width=layout.width;p.height=layout.height;
+   }
+   let layer=p.layers[s.li];
+   if(layer.locked||!layer.visible||layer.opacity!==1){
+    layer=makeLayer('导入序列');p.layers.push(layer);s.li=p.layers.length-1;
+   }
+   const frames=images.map(({url,image,name})=>({
+    ...makeFrame(),sourceName:name,cels:{[layer.id]:s.store(p,url,image)}
+   }));
+   const start=layout.replaceBlank?0:s.fi+1;
+   p.frames.splice(start,layout.replaceBlank?1:0,...frames);s.fi=start;
+  });
+  imported=true;
+  say('已导入 '+images.length+' 帧 · '+images[0].name+(images.length>1?' → '+images[images.length-1].name:'')+' · '+layout.width+' × '+layout.height+' px');
+ });
+ if(imported&&active&&files.length>1)el('play').click();
+}
+const chooser=input('sequence-files');
+on('import-sequence',()=>chooser.click());
+chooser.onchange=()=>{const batch=Array.from(chooser.files??[]);chooser.value='';void importSequence(batch);};
+function fileDrag(e:DragEvent){return active&&e.dataTransfer?.types.includes('Files');}
+function dropReady(){return !busy&&!document.querySelector('dialog[open]');}
+window.addEventListener('dragover',e=>{
+ if(!fileDrag(e))return;
+ e.preventDefault();const ready=dropReady();e.dataTransfer!.dropEffect=ready?'copy':'none';
+ root.classList.toggle('vf-drop-ready',ready);
+});
+window.addEventListener('dragleave',e=>{
+ if(!e.relatedTarget)root.classList.remove('vf-drop-ready');
+});
+window.addEventListener('drop',e=>{
+ if(!fileDrag(e))return;
+ e.preventDefault();root.classList.remove('vf-drop-ready');
+ if(dropReady())void importSequence(Array.from(e.dataTransfer!.files));
+},true);
 function moveFrame(index:number,extend=false){
  pause();paint.cancel();assist.cancel();s.fi=Math.max(0,Math.min(index,s.p.frames.length-1));if(!extend)anchor=s.fi;render();
 }
@@ -95,7 +142,7 @@ function timeline(){
   }
   const {button}=item,key=s.key(f);if(key!==item.key){item.key=key;const c=button.firstElementChild as HTMLCanvasElement,g=c.getContext('2d')!,z=Math.min(c.width/s.p.width,c.height/s.p.height);
    g.clearRect(0,0,c.width,c.height);g.drawImage(s.composite(f),(c.width-s.p.width*z)/2,(c.height-s.p.height*z)/2,s.p.width*z,s.p.height*z);}
-  button.lastElementChild!.textContent=String(i+1).padStart(2,'0');button.title='第 '+(i+1)+' 帧 · '+Math.round(frameLength(s.p,i))+' ms';
+  button.lastElementChild!.textContent=String(i+1).padStart(2,'0');button.title=(f.sourceName?f.sourceName+' · ':'')+'第 '+(i+1)+' 帧 · '+Math.round(frameLength(s.p,i))+' ms';
   button.setAttribute('aria-current',String(i===s.fi));button.setAttribute('aria-selected',String(i>=a&&i<=b));
   if(button!==before)track.insertBefore(button,before);before=button.nextElementSibling;
  });
@@ -174,7 +221,7 @@ async function enter(){
  get('vfx-flow').setAttribute('aria-pressed','true');get('ordinary-flow').setAttribute('aria-pressed','false');
  if(!initialized){await locked(async()=>{const restored=await files.restore();if(restored){await s.replace(restored);dirty=(await files.status()).dirty;say(dirty?'已恢复自动草稿':'已恢复上次工程');}initialized=true;});}render();
 }
-function leave(){if(!active)return;active=false;pause();paint.cancel();assist.cancel();root.hidden=true;get('vfx-flow').setAttribute('aria-pressed','false');document.body.classList.remove('vfx-active');}
+function leave(){if(!active)return;root.classList.remove('vf-drop-ready');active=false;pause();paint.cancel();assist.cancel();root.hidden=true;get('vfx-flow').setAttribute('aria-pressed','false');document.body.classList.remove('vfx-active');}
 get('vfx-flow').onclick=()=>void enter();for(const b of document.querySelectorAll('.tile-navigation button:not(#vfx-flow)'))b.addEventListener('click',leave);
 window.addEventListener('open-dualgrid',leave);window.addEventListener('blur',()=>{paint.cancel();pause();});
 files.onClose(()=>locked(async()=>{if(await canReplace()){clearTimeout(autosave);await files.close();}}));

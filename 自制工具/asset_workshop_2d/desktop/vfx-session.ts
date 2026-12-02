@@ -58,7 +58,7 @@ export class Session{
   for(const l of this.p.layers.slice(start,end)){const img=this.image(f.cels[l.id]);if(!l.visible||!img)continue;g.globalAlpha=l.opacity;g.drawImage(img,0,0);}
   g.globalAlpha=1;
  }
- key(f:Frame){return JSON.stringify(this.p.layers.filter(l=>l.visible&&f.cels[l.id]).map(l=>[f.cels[l.id],l.opacity]));}
+ key(f:Frame){return this.p.width+'x'+this.p.height+':'+JSON.stringify(this.p.layers.filter(l=>l.visible&&f.cels[l.id]).map(l=>[f.cels[l.id],l.opacity]));}
  composite(f:Frame){
   const key=this.key(f);let c=this.composites.get(key);
   if(!c){c=this.blank();this.draw(c.getContext('2d')!,f);this.composites.set(key,c);

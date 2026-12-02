@@ -14,3 +14,4 @@ body.vfx-active .workspace>:not(.tile-navigation):not(#vfx-workspace){display:no
 #vf-scrub{width:100%;accent-color:#cca46c}
 #vfx-workspace dialog{background:#242a2e;color:var(--vf-paper);border:1px solid #606b6d;border-radius:6px;width:min(390px,90vw);padding:20px}#vfx-workspace dialog::backdrop{background:#080c11bb}#vfx-workspace dialog h2{font-size:20px;margin:0}#vfx-workspace dialog form{display:grid;gap:12px}#vf-atlas-preview{max-width:100%;margin:auto}
 @media(max-width:900px){.vf-bench{grid-template-columns:minmax(0,1fr) 200px}.vfx-active .workspace{padding:8px}.vf-header h1{font-size:20px}}@media(max-width:680px){.vf-bench{grid-template-columns:1fr}.vf-side{max-height:240px}}
+#vfx-workspace.vf-drop-ready .vfx-viewport{outline:2px dashed var(--accent-main);outline-offset:-2px}

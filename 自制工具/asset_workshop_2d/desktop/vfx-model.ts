@@ -1,5 +1,5 @@
 export type Layer={id:string,name:string,locked:boolean,visible:boolean,opacity:number};
-export type Frame={id:string,durationMs:number|null,cels:Record<string,string>};
+export type Frame={id:string,sourceName?:string,durationMs:number|null,cels:Record<string,string>};
 export type Reference={image:string,x:number,y:number,scale:number,opacity:number};
 export interface Project {
  schema:'vfx-frame/1';id:string;name:string;width:number;height:number;ppu:number;fps:number;

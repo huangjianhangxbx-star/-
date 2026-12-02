@@ -1,3 +1,4 @@
+import {mountToolShortcuts,toolNames as tools,type Tool} from './vfx-shortcuts.ts';
 import { clamp, fillRegion, selectionBounds, sampleSegment, type Point, type Rect } from './vfx-paint-math.ts';
 
 export interface PaintAPI {
@@ -17,15 +18,10 @@ export interface PaintAPI {
   importLayer(canvas:HTMLCanvasElement,sourcePng:string): void;
 }
 
-type Tool='brush'|'eraser'|'pick'|'fill'|'line'|'curve'|'select'|'transform'|'hand'|'pivot';
 type Sample=Point & {p:number};
 type Pose={x:number;y:number;sx:number;sy:number;angle:number};
 type Placement={pixels:HTMLCanvasElement; hole?:Rect; sourcePng?:string; pose:Pose};
 type Drag={id:number; start:Point; previous:Sample; spacing:number; mode:Tool|'poseMove'|'poseScale'|'poseRotate'; control?:number; startPose?:Pose; pivotPreview?:Point};
-const tools:Record<Tool,string>={
-  brush:'画笔',eraser:'橡皮',pick:'取色',fill:'填充',line:'直线',curve:'曲线',
-  select:'框选',transform:'变形',hand:'平移',pivot:'挂点'
-};
 function buffer(w:number,h:number){
   const c=document.createElement('canvas');c.width=w;c.height=h;return c;
 }
@@ -383,6 +379,7 @@ export function mountPaint(host:HTMLElement,api:PaintAPI){
     zoomAt(zoom*Math.exp(-clamp(e.deltaY,-240,240)*.0018),{x:e.clientX-r.left,y:e.clientY-r.top});
   },{passive:false});
   window.addEventListener('blur',interrupted);
+  const shortcuts=mountToolShortcuts(host,()=>{api.beforeEdit();interrupted();});
   window.addEventListener('keyup',e=>{if(e.code==='Space'&&space){space=false;syncControls();}});
   window.addEventListener('keydown',e=>{
     if(!host.getClientRects().length||e.isComposing||e.altKey||e.defaultPrevented)return;
@@ -396,8 +393,8 @@ export function mountPaint(host:HTMLElement,api:PaintAPI){
     if(key==='enter'&&(curve||placement)){e.preventDefault();commit();return;}
     if(key==='escape'){clearPreview();selection=null;return;}
     if(key==='delete'&&selection){e.preventDefault();remove();return;}
-    const keys:Record<string,Tool>={b:'brush',e:'eraser',i:'pick',g:'fill',m:'select',v:'transform',h:'hand'};
-    if(keys[key]){e.preventDefault();choose(keys[key]);}
+    const next=shortcuts.toolFor(e);
+    if(next&&!e.repeat){e.preventDefault();choose(next);}
   });
   for(const b of host.querySelectorAll<HTMLButtonElement>('[data-tool]'))b.onclick=()=>choose(b.dataset.tool as Tool);
   get('copy').onclick=copy;get('paste').onclick=paste;get('remove').onclick=remove;

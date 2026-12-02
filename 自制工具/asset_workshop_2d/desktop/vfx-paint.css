@@ -11,3 +11,14 @@
 .vfx-stage .vfx-guide {pointer-events:none}.vfx-paint [data-zoom-label]{font-variant-numeric:tabular-nums;min-width:45px}
 .vfx-paint .vfx-tools {border-bottom:1px solid var(--border-soft);padding-bottom:4px}
 .vfx-paint .vfx-tool-caption {color:var(--text-muted);font-size:12px}
+.vfx-paint #vfx-shortcuts-open{margin-inline-start:auto}
+#vfx-workspace #vfx-shortcuts{width:min(480px,92vw);max-height:90vh;overflow:auto}
+#vfx-shortcuts h2{margin:0;font-size:19px}
+#vfx-shortcuts p{font-size:13px;color:var(--text-muted)}
+#vfx-shortcuts .vf-bindings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+#vfx-shortcuts .vf-bindings>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-soft);padding:4px 0}
+#vfx-shortcuts [data-bind]{min-width:78px}
+#vfx-shortcuts [aria-pressed=true]{border-color:var(--accent-main);color:#ffdbab}
+#vfx-shortcuts #vfx-shortcuts-status{min-height:2.8em;color:var(--aux-state)}
+#vfx-shortcuts .vf-shortcut-actions{display:flex;gap:8px}
+#vfx-shortcuts-defaults{margin-right:auto}
